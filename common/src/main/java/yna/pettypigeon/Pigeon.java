@@ -76,7 +76,6 @@ public class Pigeon extends PathfinderMob implements FlyingAnimal, GeoEntity {
     public Pigeon(EntityType<? extends Pigeon> type, Level level) {
         super(type, level);
         moveControl = new FlyingMoveControl(this, 10, false);
-        setGuaranteedDrop(EquipmentSlot.MAINHAND);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -142,6 +141,13 @@ public class Pigeon extends PathfinderMob implements FlyingAnimal, GeoEntity {
             }
         }
         return hurt;
+    }
+
+    /** Before the normal death, because that one drops nothing on servers where mob drops are off. */
+    @Override
+    public void die(DamageSource source) {
+        dropLoot();
+        super.die(source);
     }
 
     @Override
