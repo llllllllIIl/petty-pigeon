@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -75,6 +76,18 @@ public final class PigeonGameTests {
         mobDrops.set(true, test.getLevel().getServer());
         test.assertItemEntityPresent(Items.DIAMOND, new BlockPos(3, 2, 4), 3);
         test.succeed();
+    }
+
+    public static void aFriendGetsAPresent(GameTestHelper test) {
+        Player player = player(test);
+        Pigeon pigeon = pigeon(test, 6);
+        pigeon.grudges().fedBy(player.getUUID());
+        pigeon.grudges().fedBy(player.getUUID());
+        test.succeedWhen(() -> {
+            test.assertTrue(pigeon.grudges().score(player.getUUID()) == 25, "a present should cost a little friendship");
+            boolean present = !test.getLevel().getEntitiesOfClass(ItemEntity.class, pigeon.getBoundingBox().inflate(4)).isEmpty();
+            test.assertTrue(present, "there should be a present on the floor");
+        });
     }
 
     public static void droppingsFeedTheCrops(GameTestHelper test) {

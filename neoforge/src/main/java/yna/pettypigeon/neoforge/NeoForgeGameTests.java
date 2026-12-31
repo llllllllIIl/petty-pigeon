@@ -36,6 +36,11 @@ public class NeoForgeGameTests {
         PigeonGameTests.aDeadThiefStillGivesTheItemBack(test);
     }
 
+    @GameTest(template = "test_room", timeoutTicks = 600)
+    public static void aFriendGetsAPresent(GameTestHelper test) {
+        PigeonGameTests.aFriendGetsAPresent(test);
+    }
+
     @GameTest(template = "test_room")
     public static void droppingsFeedTheCrops(GameTestHelper test) {
         PigeonGameTests.droppingsFeedTheCrops(test);

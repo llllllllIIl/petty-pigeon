@@ -32,6 +32,11 @@ public class FabricGameTests implements FabricGameTest {
         PigeonGameTests.aDeadThiefStillGivesTheItemBack(test);
     }
 
+    @GameTest(template = PigeonGameTests.ROOM, timeoutTicks = 600)
+    public void aFriendGetsAPresent(GameTestHelper test) {
+        PigeonGameTests.aFriendGetsAPresent(test);
+    }
+
     @GameTest(template = PigeonGameTests.ROOM)
     public void droppingsFeedTheCrops(GameTestHelper test) {
         PigeonGameTests.droppingsFeedTheCrops(test);
