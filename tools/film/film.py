@@ -54,7 +54,7 @@ run('gamerule doMobSpawning false', 'gamerule doDaylightCycle false', 'gamerule 
     'time set 2500', 'weather clear', 'difficulty normal', 'gamemode survival YNA',
     'fill -12 -61 -12 12 -61 12 minecraft:stone_bricks', 'fill -12 -61 -3 12 -61 -3 minecraft:polished_andesite',
     'fill -3 -60 7 3 -60 7 minecraft:oak_stairs[facing=south]', 'setblock -5 -60 7 minecraft:lantern', 'setblock 5 -60 7 minecraft:lantern')
-time.sleep(8)
+time.sleep(14)
 
 # Portraits: the camera is a spectator, so it can go down to pigeon level.
 run('gamemode spectator YNA')

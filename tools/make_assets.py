@@ -181,7 +181,7 @@ def textures():
     for i in range(16):
         angle, reach = i * 0.4 + random.uniform(-0.15, 0.15), random.uniform(0.85, 1.35)
         big.append((0.5 + 0.36 * math.cos(angle) * reach, 0.31 + 0.24 * math.sin(angle) * reach, random.uniform(0.010, 0.030), 1))
-    blob(256, 4, big, ((0.51, 0.27, 0.045), (0.43, 0.33, 0.028), (0.62, 0.22, 0.022), (0.37, 0.24, 0.016))).save(folder / 'misc/splat.png')
+    blob(256, 4, big, ((0.55, 0.20, 0.050), (0.50, 0.24, 0.045), (0.45, 0.29, 0.038), (0.42, 0.35, 0.026), (0.41, 0.41, 0.014))).save(folder / 'misc/splat.png')
 
 
 # ---------------------------------------------------------------- sounds
