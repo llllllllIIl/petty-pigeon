@@ -1,0 +1,40 @@
+name: Film the pigeon
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DISPLAY: ':99'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb ffmpeg libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare the server and the player
+        run: |
+          chmod +x gradlew; mkdir -p fabric/run/server fabric/run/client
+          echo eula=true > fabric/run/server/eula.txt
+          printf 'online-mode=false\nenable-rcon=true\nrcon.password=film\nrcon.port=25575\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nview-distance=5\nsimulation-distance=5\nspawn-protection=0\nmax-tick-time=-1\n' > fabric/run/server/server.properties
+          printf 'renderDistance:5\nsimulationDistance:5\npauseOnLostFocus:false\ntutorialStep:none\nonboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:3\nmaxFps:30\ngraphicsMode:1\nnarrator:0\nfov:0.0\nmipmapLevels:0\nentityShadows:true\nshowSubtitles:true\n' > fabric/run/client/options.txt
+          ./gradlew :fabric:build -x test
+      - name: Action
+        run: |
+          Xvfb :99 -screen 0 1280x720x24 & 
+          ./gradlew :fabric:runServer > server.log 2>&1 &
+          for i in $(seq 90); do grep -q 'RCON running' server.log && break; sleep 2; done
+          ./gradlew :fabric:runClient --args='--username YNA --width 1280 --height 720 --quickPlayMultiplayer localhost:25565' > client.log 2>&1 &
+          python3 tools/film/film.py
+      - if: always()
+        run: mkdir -p film && cp server.log client.log film/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: film, path: film }
