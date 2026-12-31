@@ -152,7 +152,7 @@ def pigeon(grumpy):
     return skin.image
 
 
-def blob(size, cell, drops):
+def blob(size, cell, drops, spots=((0.52, 0.42, 0.075), (0.38, 0.56, 0.05))):
     """A splat made of circles, on a grid, so that it still looks like Minecraft."""
     n = size // cell
     image = Image.new('RGBA', (n, n))
@@ -160,7 +160,7 @@ def blob(size, cell, drops):
         for x in range(n):
             depth = max(r - math.hypot(x / n - cx, (y / n - cy) * squeeze) for cx, cy, r, squeeze in drops)
             if depth > 0:
-                dark = max(0.055 - math.hypot(x / n - 0.52, y / n - 0.42), 0.035 - math.hypot(x / n - 0.40, y / n - 0.55)) > 0
+                dark = any(math.hypot(x / n - cx, y / n - cy) < r for cx, cy, r in spots)
                 shade = 96 if dark else 236 if depth > 0.03 else 205
                 image.putpixel((x, y), (shade, shade - 3, shade - 14 if not dark else shade - 22, 255))
     return image.resize((size, size), Image.NEAREST)
@@ -174,10 +174,14 @@ def textures():
     small = [(0.5, 0.5, 0.27, 1), (0.28, 0.33, 0.12, 1), (0.74, 0.30, 0.10, 1), (0.72, 0.72, 0.13, 1), (0.25, 0.72, 0.09, 1)]
     blob(16, 1, small).save(folder / 'item/dropping.png')
     blob(18, 1, small).save(folder / 'mob_effect/splattered.png')
-    # On the screen: one big hit, long drips (squeeze below 1 stretches a circle downwards) and small splashes.
-    big = [(0.5, 0.40, 0.21, 1), (0.36, 0.34, 0.11, 1), (0.66, 0.33, 0.12, 1), (0.60, 0.52, 0.10, 0.9), (0.42, 0.56, 0.06, 0.3), (0.53, 0.62, 0.05, 0.22), (0.63, 0.58, 0.045, 0.3)]
-    big += [(0.5 + 0.40 * math.cos(a) * k, 0.40 + 0.36 * math.sin(a) * k, 0.012 + 0.02 * random.random(), 1) for a, k in ((i * 0.55, 0.75 + 0.35 * random.random()) for i in range(12))]
-    blob(256, 4, big).save(folder / 'misc/splat.png')
+    # On the screen: one big hit off centre, uneven lobes, a few drips (squeeze below 1 stretches a circle downwards) and splashes.
+    # Everything ends at 0.66 of the height, so the text below stays readable.
+    big = [(0.47, 0.30, 0.20, 1), (0.30, 0.25, 0.10, 1), (0.64, 0.24, 0.13, 1), (0.70, 0.36, 0.09, 1), (0.34, 0.40, 0.09, 1), (0.56, 0.12, 0.08, 1)]
+    big += [(0.33, 0.44, 0.040, 0.24), (0.45, 0.46, 0.048, 0.26), (0.58, 0.42, 0.034, 0.20), (0.69, 0.42, 0.040, 0.30)]
+    for i in range(16):
+        angle, reach = i * 0.4 + random.uniform(-0.15, 0.15), random.uniform(0.85, 1.35)
+        big.append((0.5 + 0.36 * math.cos(angle) * reach, 0.31 + 0.24 * math.sin(angle) * reach, random.uniform(0.010, 0.030), 1))
+    blob(256, 4, big, ((0.51, 0.27, 0.045), (0.43, 0.33, 0.028), (0.62, 0.22, 0.022), (0.37, 0.24, 0.016))).save(folder / 'misc/splat.png')
 
 
 # ---------------------------------------------------------------- sounds

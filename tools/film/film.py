@@ -32,6 +32,15 @@ def film(name, seconds):
                              '-t', str(seconds), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', str(OUT / f'{name}.mp4')])
 
 
+def watch(name, seconds):
+    """Keeps the player's eyes on the nearest pigeon, like anybody would after slapping one."""
+    start, shots = time.time(), 0
+    while time.time() - start < seconds:
+        server.send(2, f'execute as YNA at YNA anchored eyes run tp YNA ~ ~ ~ facing entity {BIRD} eyes')
+        if time.time() - start > shots * 3 + 1.5: photo(f'{name}-{shots}'); shots += 1
+        time.sleep(0.05)
+
+
 server = Rcon()
 for _ in range(100):
     if 'YNA' in server.send(2, 'list'): break
@@ -53,29 +62,23 @@ for name, nbt, camera in (
         ('1-calm', '{NoAI:1b,Rotation:[150f,0f]}', '1.3 -60.9 -0.8 facing 0.5 -59.65 0.5'),
         ('2-side', '{NoAI:1b,Rotation:[90f,0f]}', '0.5 -61.0 -0.9 facing 0.5 -59.65 0.5'),
         ('3-flying', '{NoAI:1b,NoGravity:1b,Rotation:[150f,0f]}', '1.7 -58.4 -1.3 facing 0.5 -57.6 0.5')):
-    run(f'summon pettypigeon:pigeon 0 {-58 if "fly" in name else -60} 0 {nbt}', f'tp YNA {camera}')
+    run(f'summon pettypigeon:pigeon 0 {-58 if "fly" in name else -60} 0 {nbt}', f'execute anchored eyes run tp YNA {camera}')
     time.sleep(5); photo(name); run('kill @e[type=pettypigeon:pigeon]', 'kill @e[type=item]'); time.sleep(1)
 
 # The offended face, on the ground, needs a living player nearby to be angry at.
-run('gamemode survival YNA', 'tp YNA 0.5 -60 -1.0 facing 0.5 -59.6 0.5', 'summon pettypigeon:pigeon 0 -60 0 {NoAI:1b,Rotation:[170f,0f]}')
+run('gamemode survival YNA', 'execute anchored eyes run tp YNA 0.5 -60 -1.0 facing 0.5 -59.6 0.5', 'summon pettypigeon:pigeon 0 -60 0 {NoAI:1b,Rotation:[170f,0f]}')
 time.sleep(1); run(SLAP); time.sleep(4); photo('4-offended')
 run('kill @e[type=pettypigeon:pigeon]', 'kill @e[type=item]')
 
 # The whole joke, from the player's eyes.
-run('tp YNA 0 -60 -4 facing 0 -59.5 0', 'effect clear YNA', 'summon pettypigeon:pigeon 0 -60 0', 'summon pettypigeon:pigeon 2 -60 1', 'summon pettypigeon:pigeon -2 -60 1')
+run('execute anchored eyes run tp YNA 0 -60 -4 facing 0.5 -59.6 0.5', 'effect clear YNA', 'summon pettypigeon:pigeon 0 -60 0', 'summon pettypigeon:pigeon 2 -60 1', 'summon pettypigeon:pigeon -2 -60 1')
 time.sleep(2); camera = film('revenge', 28); time.sleep(3); run(SLAP)
-for second in range(22):
-    time.sleep(1)
-    run(f'execute as YNA at YNA run tp YNA ~ ~ ~ facing entity {BIRD}')
-    if second % 4 == 1: photo(f'5-revenge-{second:02d}')
+watch('5-revenge', 24)
 camera.wait()
 
 # The thief.
-run('effect clear YNA', 'item replace entity YNA weapon.mainhand with minecraft:diamond_sword', 'tp YNA 0 -60 -4 facing 0 -59.5 0', SLAP, SLAP)
+run('effect clear YNA', 'item replace entity YNA weapon.mainhand with minecraft:diamond_sword', 'execute anchored eyes run tp YNA 0 -60 -4 facing 0.5 -59.6 0.5', SLAP, SLAP)
 camera = film('thief', 26)
-for second in range(22):
-    time.sleep(1)
-    run(f'execute as YNA at YNA run tp YNA ~ ~ ~ facing entity {BIRD}')
-    if second % 4 == 1: photo(f'6-thief-{second:02d}')
+watch('6-thief', 24)
 camera.wait()
 run(f'data get entity {BIRD}', 'stop')

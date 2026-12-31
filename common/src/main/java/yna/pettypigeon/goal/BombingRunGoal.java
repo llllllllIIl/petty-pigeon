@@ -32,8 +32,9 @@ public class BombingRunGoal extends ChaseGoal {
         pigeon.letGo();
     }
 
+    /** Between 12 and 30 seconds: long enough to clean up, get distracted, and think it is over. */
     @Override
     protected int pause() {
-        return 60 + pigeon.getRandom().nextInt(100);
+        return 12 * 20 + pigeon.getRandom().nextInt(18 * 20);
     }
 }

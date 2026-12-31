@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import yna.pettypigeon.PettyPigeon;
 
-/** The view from under the pigeon. It slides down the screen and fades during the last two seconds. */
+/** The view from under the pigeon. It stays above the text in the lower part of the screen, because the joke is there. */
 public final class SplatOverlay {
     private static final ResourceLocation TEXTURE = PettyPigeon.id("textures/misc/splat.png");
 
@@ -21,7 +21,7 @@ public final class SplatOverlay {
 
         int size = graphics.guiHeight();
         int left = (graphics.guiWidth() - size) / 2;
-        int slide = (int) (size * 0.25F * (1 - Math.min(1, dirt.getDuration() / 200F)));
+        int slide = (int) (size * 0.05F * (1 - Math.min(1, dirt.getDuration() / 160F)));
         RenderSystem.enableBlend();
         graphics.setColor(1, 1, 1, Math.min(1, dirt.getDuration() / 40F) * 0.95F);
         graphics.blit(TEXTURE, left, slide, 0, 0, size, size, size, size);

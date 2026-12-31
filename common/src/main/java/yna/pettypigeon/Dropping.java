@@ -25,7 +25,7 @@ import net.minecraft.world.phys.HitResult;
  * as Italians say, and on a field it works as bone meal. Some farmers will want an angry pigeon.
  */
 public class Dropping extends ThrowableItemProjectile {
-    private static final int DIRTY_FOR = 10 * 20;
+    private static final int DIRTY_FOR = 8 * 20;
     private static final int LUCKY_FOR = 60 * 20;
     private static final int JOKES = 8;
 
