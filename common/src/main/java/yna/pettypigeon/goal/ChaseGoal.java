@@ -65,6 +65,7 @@ abstract class ChaseGoal extends Goal {
 
     @Override
     public void tick() {
+        if (player == null) return; // the game can tick a goal once more after it is done
         chasingFor++;
         pigeon.getLookControl().setLookAt(player);
         Vec3 goal = destination(player);
