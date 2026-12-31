@@ -1,0 +1,16 @@
+apply plugin: 'net.neoforged.moddev'
+
+neoForge {
+    version = neoforge_version
+    mods { pettypigeon { sourceSet sourceSets.main } }
+    runs {
+        client { client() }
+        server { server() }
+        gameTestServer { type = 'gameTestServer' }
+        configureEach { systemProperty 'neoforge.enabledGameTestNamespaces', mod_id }
+    }
+}
+
+dependencies {
+    implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+}

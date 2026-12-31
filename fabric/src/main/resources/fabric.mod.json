@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "pettypigeon",
+  "version": "${version}",
+  "name": "Petty Pigeon",
+  "description": "A pigeon that remembers what you did.",
+  "authors": ["YNA"],
+  "contact": { "sources": "https://github.com/llllllllIIl/petty-pigeon" },
+  "license": "All rights reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["yna.pettypigeon.fabric.PettyPigeonFabric"],
+    "client": ["yna.pettypigeon.fabric.PettyPigeonFabricClient"],
+    "fabric-gametest": ["yna.pettypigeon.fabric.FabricGameTests"]
+  },
+  "depends": {
+    "minecraft": "~${minecraft_version}",
+    "fabricloader": ">=0.16",
+    "fabric-api": "*",
+    "geckolib": ">=4.8"
+  }
+}

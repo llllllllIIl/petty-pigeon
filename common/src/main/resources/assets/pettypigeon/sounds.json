@@ -1,0 +1,21 @@
+{
+  "coo": {
+    "subtitle": "subtitles.pettypigeon.coo",
+    "sounds": [
+      "pettypigeon:coo1",
+      "pettypigeon:coo2"
+    ]
+  },
+  "grumble": {
+    "subtitle": "subtitles.pettypigeon.grumble",
+    "sounds": [
+      "pettypigeon:grumble"
+    ]
+  },
+  "splat": {
+    "subtitle": "subtitles.pettypigeon.splat",
+    "sounds": [
+      "pettypigeon:splat"
+    ]
+  }
+}

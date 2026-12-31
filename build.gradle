@@ -1,0 +1,40 @@
+plugins {
+    id 'fabric-loom' version '1.13.6' apply false
+    id 'net.neoforged.moddev' version '2.0.152' apply false
+}
+
+// Both loaders compile the same code in common/. Only the small classes in fabric/ and neoforge/ differ.
+subprojects {
+    apply plugin: 'java'
+
+    base.archivesName = "petty-pigeon-${project.name}-${minecraft_version}"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+    sourceSets {
+        main {
+            java.srcDir rootProject.file('common/src/main/java')
+            resources.srcDir rootProject.file('common/src/main/resources')
+        }
+        test.java.srcDir rootProject.file('common/src/test/java')
+    }
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    }
+
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    tasks.named('test') { useJUnitPlatform() }
+
+    def values = [version: project.version, minecraft_version: minecraft_version, geckolib_version: geckolib_version]
+    tasks.named('processResources') {
+        inputs.properties(values)
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) { expand values }
+    }
+    tasks.named('jar') { from rootProject.file('LICENSE.md') }
+}

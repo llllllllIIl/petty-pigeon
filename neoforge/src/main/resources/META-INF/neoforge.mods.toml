@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "pettypigeon"
+version = "${version}"
+displayName = "Petty Pigeon"
+authors = "YNA"
+description = "A pigeon that remembers what you did."
+
+[[dependencies.pettypigeon]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pettypigeon]]
+modId = "geckolib"
+type = "required"
+versionRange = "[4.8,5)"
+ordering = "AFTER"
+side = "BOTH"
