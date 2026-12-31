@@ -51,7 +51,7 @@ else:
 BIRD = '@e[type=pettypigeon:pigeon,limit=1,sort=nearest]'
 SLAP = f'execute as YNA at YNA run damage {BIRD} 0.5 minecraft:player_attack by YNA'
 run('gamerule doMobSpawning false', 'gamerule doDaylightCycle false', 'gamerule sendCommandFeedback false', 'gamerule keepInventory true',
-    'time set 2500', 'weather clear', 'difficulty normal', 'gamemode survival YNA',
+    'time set 2500', 'weather clear', 'difficulty peaceful', 'gamemode survival YNA',
     'fill -12 -61 -12 12 -61 12 minecraft:stone_bricks', 'fill -12 -61 -3 12 -61 -3 minecraft:polished_andesite',
     'fill -3 -60 7 3 -60 7 minecraft:oak_stairs[facing=south]', 'setblock -5 -60 7 minecraft:lantern', 'setblock 5 -60 7 minecraft:lantern')
 time.sleep(14)

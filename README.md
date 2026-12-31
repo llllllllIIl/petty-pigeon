@@ -4,6 +4,8 @@ A Minecraft pigeon that remembers what you did. For Minecraft 1.21.1, on both Ne
 
 Feed it and it brings you presents. Slap it and it waits for the right moment, flies over your head, and lets go. The flock hears about it too.
 
+![A slapped pigeon flies over the player and splats the screen, then a pigeon steals a diamond sword and flies away with it](docs/pigeon.gif)
+
 ## The rules
 
 Every pigeon keeps a score for every player, from -100 to 100.
@@ -46,7 +48,7 @@ To play, you need GeckoLib for 1.21.1. On Fabric you also need Fabric API.
 
 ## Who made it
 
-Designed and directed by YNA, a game designer from Conegliano, Italy. The code and the assets were made with an AI coding tool, Claude Code, following those rules, and checked with the tests above.
+Directed by YNA, from Conegliano, Italy, who chose the idea and the tone. The code, the assets and the detailed rules were made with an AI coding tool, Claude Code, and checked with the tests above and by filming the pigeon in the real game.
 
 You can read the code and play the mod for free. Please don't publish it again: see the [license](LICENSE.md).
 
