@@ -50,14 +50,14 @@ time.sleep(8)
 # Portraits: the camera is a spectator, so it can go down to pigeon level.
 run('gamemode spectator YNA')
 for name, nbt, camera in (
-        ('1-calm', '{NoAI:1b,Rotation:[150f,0f]}', '0.9 -60.9 -1.6 facing 0 -59.6 0'),
-        ('2-side', '{NoAI:1b,Rotation:[90f,0f]}', '0 -61.0 -1.7 facing 0 -59.6 0'),
-        ('3-flying', '{NoAI:1b,NoGravity:1b,Rotation:[150f,0f]}', '1.0 -58.6 -1.9 facing 0 -57.5 0')):
+        ('1-calm', '{NoAI:1b,Rotation:[150f,0f]}', '1.3 -60.9 -0.8 facing 0.5 -59.65 0.5'),
+        ('2-side', '{NoAI:1b,Rotation:[90f,0f]}', '0.5 -61.0 -0.9 facing 0.5 -59.65 0.5'),
+        ('3-flying', '{NoAI:1b,NoGravity:1b,Rotation:[150f,0f]}', '1.7 -58.4 -1.3 facing 0.5 -57.6 0.5')):
     run(f'summon pettypigeon:pigeon 0 {-58 if "fly" in name else -60} 0 {nbt}', f'tp YNA {camera}')
     time.sleep(5); photo(name); run('kill @e[type=pettypigeon:pigeon]', 'kill @e[type=item]'); time.sleep(1)
 
 # The offended face, on the ground, needs a living player nearby to be angry at.
-run('gamemode survival YNA', 'tp YNA 0 -60 -2.2 facing 0 -59.7 0', 'summon pettypigeon:pigeon 0 -60 0 {NoAI:1b,Rotation:[170f,0f]}')
+run('gamemode survival YNA', 'tp YNA 0.5 -60 -1.0 facing 0.5 -59.6 0.5', 'summon pettypigeon:pigeon 0 -60 0 {NoAI:1b,Rotation:[170f,0f]}')
 time.sleep(1); run(SLAP); time.sleep(4); photo('4-offended')
 run('kill @e[type=pettypigeon:pigeon]', 'kill @e[type=item]')
 

@@ -35,7 +35,8 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 & 
           ./gradlew :fabric:runServer > server.log 2>&1 &
           for i in $(seq 90); do grep -q 'RCON running' server.log && break; sleep 2; done
-          ./gradlew :fabric:runClient --args='--username YNA --width 1280 --height 720 --quickPlayMultiplayer localhost:25565' > client.log 2>&1 &
+          # Loom hides the game on a screen of its own when it sees CI, so the camera could not see it.
+          env -u CI -u GITHUB_ACTIONS ./gradlew :fabric:runClient --args='--username YNA --width 1280 --height 720 --quickPlayMultiplayer localhost:25565' > client.log 2>&1 &
           python3 tools/film/film.py
       - if: always()
         run: mkdir -p film && cp server.log client.log film/ || true
