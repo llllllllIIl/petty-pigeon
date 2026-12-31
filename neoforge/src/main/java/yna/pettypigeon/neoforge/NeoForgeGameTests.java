@@ -32,6 +32,11 @@ public class NeoForgeGameTests {
     }
 
     @GameTest(template = "test_room")
+    public static void aDeadThiefStillGivesTheItemBack(GameTestHelper test) {
+        PigeonGameTests.aDeadThiefStillGivesTheItemBack(test);
+    }
+
+    @GameTest(template = "test_room")
     public static void droppingsFeedTheCrops(GameTestHelper test) {
         PigeonGameTests.droppingsFeedTheCrops(test);
     }

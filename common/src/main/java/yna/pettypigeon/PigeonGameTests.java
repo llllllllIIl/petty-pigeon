@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -58,6 +59,20 @@ public final class PigeonGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
         pigeon.interact(player, InteractionHand.MAIN_HAND);
         test.assertTrue(!pigeon.isCarryingLoot(), "the ransom was paid");
+        test.assertItemEntityPresent(Items.DIAMOND, new BlockPos(3, 2, 4), 3);
+        test.succeed();
+    }
+
+    /** Some servers turn mob drops off. A stolen item is not a mob drop. */
+    public static void aDeadThiefStillGivesTheItemBack(GameTestHelper test) {
+        Player player = player(test);
+        Pigeon pigeon = pigeon(test, 3);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND));
+        pigeon.steal(player);
+        GameRules.BooleanValue mobDrops = test.getLevel().getGameRules().getRule(GameRules.RULE_DOMOBLOOT);
+        mobDrops.set(false, test.getLevel().getServer());
+        pigeon.hurt(test.getLevel().damageSources().cactus(), 100);
+        mobDrops.set(true, test.getLevel().getServer());
         test.assertItemEntityPresent(Items.DIAMOND, new BlockPos(3, 2, 4), 3);
         test.succeed();
     }
