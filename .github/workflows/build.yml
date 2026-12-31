@@ -18,7 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with:
+          distribution: temurin
+          java-version: | # the mod is built with 21, the build tools run on 25
+            21
+            25
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - name: Build the mod and test the reputation rules
