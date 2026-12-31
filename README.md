@@ -48,7 +48,7 @@ To play, you need GeckoLib for 1.21.1. On Fabric you also need Fabric API.
 
 ## Who made it
 
-Directed by YNA, from Conegliano, Italy, who chose the idea and the tone. The code, the assets and the detailed rules were made with an AI coding tool, Claude Code, and checked with the tests above and by filming the pigeon in the real game.
+Made by YNA, from Conegliano, Italy, with AI coding tools. Checked with the tests above and by filming the pigeon in the real game.
 
 You can read the code and play the mod for free. Please don't publish it again: see the [license](LICENSE.md).
 
